@@ -2,6 +2,205 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #191d18;
+    color: #f2ede4;
+    font-family: "Albert Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #191d18;
+    color: #f2ede4;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #e06c4a;
+    color: #121511;
+  }
+}
+
+/* Subtle uncoated archival paper grain */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Display serif optical flair */
+.font-display-tight {
+  font-family: Fraunces, Georgia, serif;
+  font-variation-settings: "opsz" 120, "SOFT" 30, "WONK" 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.032em;
+}
+
+.font-display-editorial {
+  font-family: Fraunces, Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 35, "WONK" 1;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Tactile ink stamp rotation */
+.stamp-seal {
+  border: 2px solid #e06c4a;
+  color: #e06c4a;
+  transform: rotate(-7deg);
+  box-shadow: inset 0 0 0 1px rgba(224, 108, 74, 0.25);
+}
+
+/* Editorial registration marks */
+.crop-mark {
+  position: relative;
+}
+.crop-mark::before,
+.crop-mark::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 20;
+}
+.crop-mark::before {
+  top: -7px;
+  left: -7px;
+  border-top: 1.5px solid #e8dac3;
+  border-left: 1.5px solid #e8dac3;
+}
+.crop-mark::after {
+  bottom: -7px;
+  right: -7px;
+  border-bottom: 1.5px solid #e8dac3;
+  border-right: 1.5px solid #e8dac3;
+}
+
+/* Subtle architectural draft grid for deep-ink lab section */
+.draft-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(242, 237, 228, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 237, 228, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle hairline underline wipe */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Gentle entrance for hero elements */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: riseIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-in-delay-1 {
+  animation-delay: 80ms;
+}
+.rise-in-delay-2 {
+  animation-delay: 160ms;
+}
+.rise-in-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Crisp underline ticker loop */
+@keyframes ledgerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.ledger-track {
+  display: flex;
+  width: max-content;
+  animation: ledgerScroll 36s linear infinite;
+}
+.ledger-track:hover {
+  animation-play-state: paused;
+}
+
+/* Print only the Resume Dossier when user triggers print inside modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-resume,
+  .printable-resume * {
+    visibility: visible;
+  }
+  .printable-resume {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0.45in 0.55in !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .ledger-track,
+  .rise-in {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
